@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>วันนี้กินอะไรดี?</title>
+
+<!-- ====== ส่วนที่ 1: CSS (ใส่ใน <head>) ====== -->
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        width: 320px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #92400e;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        background: #f59e0b;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #d97706;
+    }
+
+    p {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #333;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ====== ส่วนที่ 2: HTML (โครงสร้างหน้าเว็บ) ====== -->
+<div class="card">
+    <h2>🍽️ วันนี้กินอะไรดี?</h2>
+    <button onclick="randomFood()">สุ่มเมนู</button>
+    <p id="food">กดปุ่มเพื่อสุ่มเมนูอาหาร</p>
+</div>
+
+<!-- ====== ส่วนที่ 3: JavaScript (ใส่ก่อน </body>) ====== -->
+<script>
+const foods = [
+    "ข้าวกะเพรา",
+    "ข้าวผัด",
+    "ก๋วยเตี๋ยว",
+    "ส้มตำ",
+    "ราเมน",
+    "พิซซ่า",
+    "ข้าวมันไก่",
+    "หมี่ไก่ฉีก",
+    "KFC",
+    "MK",
+    "ราดหน้า",
+    "ยำวุ้นเส้นทะเล",
+];
+
+function randomFood() {
+    let i = Math.floor(Math.random() * foods.length);
+    document.getElementById("food").innerText = foods[i];
+}
+</script>
+
+</body>
+</html>

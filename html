@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+</head>
+<body>
+
+<h2>โปรแกรมคำนวณเกรด</h2>
+
+<input type="number" id="score" placeholder="กรอกคะแนน">
+<button onclick="calculate()">คำนวณ</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+    let score = document.getElementById("score").value;
+    let grade = "";
+
+    if (score >= 80) grade = "A";
+    else if (score >= 70) grade = "B";
+    else if (score >= 60) grade = "C";
+    else if (score >= 50) grade = "D";
+    else grade = "F";
+
+    document.getElementById("result").innerText =
+        "คุณได้เกรด: " + grade;
+}
+</script>
+
+</body>
+</html>

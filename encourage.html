@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สุ่มคำให้กำลังใจ</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        width: 320px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #1e3a8a;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        background: #3b82f6;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2563eb;
+    }
+
+    p {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ====== ส่วนที่ 2: HTML (โครงสร้างหน้าเว็บ) ====== -->
+<div class="card">
+    <h2>💬 คำให้กำลังใจวันนี้</h2>
+    <button onclick="randomMsg()">สุ่มข้อความ</button>
+    <p id="msg">กดปุ่มเพื่อรับกำลังใจ</p>
+</div>
+
+<!-- ====== ส่วนที่ 3: JavaScript (ใส่ก่อน </body>) ====== -->
+<script>
+const messages = [
+    "วันนี้คุณเก่งมากแล้ว",
+    "อย่าลืมดูแลตัวเองนะ",
+    "ความพยายามของคุณมีค่าเสมอ",
+    "ค่อย ๆ ไป เดี๋ยวก็ถึงเป้าหมาย",
+    "กินข้าวให้อร่อย นอนให้เต็มอิ่มนะ",
+    "ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น",
+    "ทุกอย่างจะดีขึ้นเอง",
+    "ฉันภูมิใจในตัวเธอมาก",
+];
+
+function randomMsg() {
+    let i = Math.floor(Math.random() * messages.length);
+    document.getElementById("msg").innerText = messages[i];
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Digital Clock</h2>
+<p id="clock"></p>
+
+<script>
+setInterval(() => {
+    let t = new Date();
+    document.getElementById("clock").innerText =
+        t.toLocaleTimeString();
+}, 1000);
+</script>
+
+</body>
+</html>

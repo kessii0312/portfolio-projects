@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Personality Lab</title>
+
+<!-- ===== 1) CSS : ใส่ใน <head> ===== -->
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ecfeff, #cffafe);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .lab {
+        background: white;
+        width: 340px;
+        padding: 25px;
+        border-radius: 14px;
+        border-left: 6px solid #0891b2;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        color: #0e7490;
+    }
+
+    select, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    button {
+        border: none;
+        background: #0891b2;
+        color: white;
+        cursor: pointer;
+    }
+
+    #result {
+        margin-top: 18px;
+        color: #164e63;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ===== 2) HTML : โครงสร้างหน้าเว็บ ===== -->
+<div class="lab">
+    <h2>🧪 Personality Lab</h2>
+    <p>เลือกสีที่คุณชอบที่สุด</p>
+
+    <select id="color">
+        <option value="">-- เลือกสี --</option>
+        <option value="red">สีแดง</option>
+        <option value="blue">สีน้ำเงิน</option>
+        <option value="green">สีเขียว</option>
+        <option value="yellow">สีเหลือง</option>
+        <option value="brown">สีน้ำตาล</option>
+        <option value="black">สีดำ</option>
+        <option value="white">สีขาว</option>
+    </select>
+
+    <button onclick="analyze()">วิเคราะห์บุคลิก</button>
+    <div id="result">รอผลการวิเคราะห์...</div>
+</div>
+
+<!-- ===== 3) JavaScript : ใส่ก่อน </body> ===== -->
+<script>
+function analyze() {
+    let color = document.getElementById("color").value;
+    let result = "";
+
+    if (color === "red")
+        result = "คุณเป็นคนมั่นใจ กล้าคิดกล้าทำ";
+    else if (color === "blue")
+        result = "คุณเป็นคนมีเหตุผล สุขุม รอบคอบ";
+    else if (color === "green")
+        result = "คุณเป็นคนใจเย็น รักความสมดุล";
+    else if (color === "yellow")
+        result = "คุณเป็นคนร่าเริง ช่างคิด ชอบเรียนรู้ และมองโลกในแง่ดี";
+    else if (color === "brown")
+        result = "คุณเป็นคนอบอุ่น น่าเชื่อถือ และให้ความสำคัญกับความมั่นคง";
+    else if (color === "black")
+        result = "คุณเป็นคนมีความเป็นตัวของตัวเองสูง ลึกซึ้ง และมั่นใจในความคิด";
+    else if (color === "white")
+        result = "คุณเป็นคนจริงใจ รักความเรียบง่าย และเปิดใจรับสิ่งใหม่";
+    else
+        result = "กรุณาเลือกสีเพื่อเริ่มการวิเคราะห์";
+
+    document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>

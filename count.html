@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>นับจำนวนตัวอักษร</h2>
+<textarea id="text" oninput="countChar()"></textarea>
+<p id="count"></p>
+
+<script>
+function countChar() {
+    let t = document.getElementById("text").value;
+    document.getElementById("count").innerText =
+        "จำนวนตัวอักษร: " + t.length;
+}
+</script>
+
+</body>
+</html>
